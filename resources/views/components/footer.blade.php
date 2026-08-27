@@ -1,8 +1,7 @@
 <footer class="bg-surface-container-low py-8 mt-auto border-t border-hairline text-ink-muted text-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div class="font-bold text-lg text-primary flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-base">code_blocks</span>
-            <span>CopasAja</span>
+        <div class="flex items-center">
+            <img src="{{ asset('images/favicon.png') }}" alt="CopasAja Logo" class="h-9 w-auto object-contain" />
         </div>
 
         <div class="text-xs text-ink-muted text-center">

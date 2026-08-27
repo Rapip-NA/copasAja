@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Category;
 use App\Models\Snippet;
 use Livewire\Component;
 
@@ -11,6 +12,11 @@ new class extends Component
     public function selectCategory(string $category): void
     {
         $this->selectedCategory = $category;
+    }
+
+    public function getCategoriesProperty()
+    {
+        return Category::orderBy('name')->get();
     }
 
     public function getSnippetsProperty()
@@ -73,18 +79,23 @@ new class extends Component
             </div>
         </div>
 
-        <!-- Filter Pills -->
+        <!-- Dynamic Filter Pills (From Mentor Categories Database) -->
         <div id="kategori" class="flex flex-wrap justify-center gap-2 mt-4 sm:mt-6">
-            @php
-                $categories = ['all' => 'All', 'HTML' => 'HTML', 'CSS' => 'CSS', 'JavaScript' => 'JavaScript', 'PHP' => 'PHP', 'Laravel' => 'Laravel', 'SQL' => 'SQL', 'Python' => 'Python', 'Dart' => 'Dart', 'Go' => 'Go'];
-            @endphp
-            @foreach($categories as $key => $label)
+            <button 
+                wire:click="selectCategory('all')"
+                type="button"
+                class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border cursor-pointer {{ $selectedCategory === 'all' ? 'bg-primary text-white border-primary shadow-sm' : 'bg-surface-container text-ink-muted hover:bg-surface-container-high border-hairline' }}"
+            >
+                All
+            </button>
+
+            @foreach($this->categories as $category)
                 <button 
-                    wire:click="selectCategory('{{ $key }}')"
+                    wire:click="selectCategory('{{ $category->name }}')"
                     type="button"
-                    class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border cursor-pointer {{ $selectedCategory === $key ? 'bg-primary text-white border-primary shadow-sm' : 'bg-surface-container text-ink-muted hover:bg-surface-container-high border-hairline' }}"
+                    class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border cursor-pointer {{ $selectedCategory === $category->name ? 'bg-primary text-white border-primary shadow-sm' : 'bg-surface-container text-ink-muted hover:bg-surface-container-high border-hairline' }}"
                 >
-                    {{ $label }}
+                    {{ $category->name }}
                 </button>
             @endforeach
         </div>

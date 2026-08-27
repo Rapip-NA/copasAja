@@ -5,13 +5,8 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <!-- Logo -->
         <div class="flex items-center gap-3">
-            <a href="/" wire:navigate class="flex items-center gap-2 group">
-                <div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center shadow-sm group-hover:bg-primary-active transition-colors">
-                    <span class="material-symbols-outlined text-lg">code_blocks</span>
-                </div>
-                <span class="text-xl font-bold text-primary tracking-tight">
-                    Copas<span class="text-on-background">Aja</span>
-                </span>
+            <a href="/" wire:navigate class="flex items-center group py-0.5">
+                <img src="{{ asset('images/favicon.png') }}" alt="CopasAja Logo" class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105" />
             </a>
         </div>
 

@@ -4,7 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>{{ $title ?? 'Mentor Area - CopasAja' }}</title>
+        <title>{{ $title ?? 'Mentor Dashboard - CopasAja' }}</title>
+        <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
 
         <!-- Google Fonts & Material Symbols -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,8 +62,8 @@
 
         <footer class="bg-surface-container-low py-6 mt-auto border-t border-hairline text-ink-muted text-xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
-                <div class="font-bold text-primary flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-sm">terminal</span>
+                <div class="font-bold text-primary flex items-center gap-2">
+                    <img src="{{ asset('images/favicon.png') }}" alt="CopasAja Logo" class="h-6 w-auto object-contain" />
                     <span>CopasAja Mentor Portal</span>
                 </div>
                 <div>

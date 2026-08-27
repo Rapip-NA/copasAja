@@ -27,6 +27,11 @@ new class extends Component
         $this->sortBy = 'latest';
     }
 
+    public function getCategoriesProperty()
+    {
+        return Category::orderBy('name')->get();
+    }
+
     public function getSnippetsProperty()
     {
         return Snippet::with(['category', 'tags'])
@@ -109,16 +114,9 @@ new class extends Component
                         class="bg-canvas border border-outline-variant rounded-lg px-3 py-1.5 text-xs sm:text-sm text-on-background focus:outline-none focus:border-primary cursor-pointer shadow-sm"
                     >
                         <option value="all">Semua Bahasa</option>
-                        <option value="HTML">HTML</option>
-                        <option value="CSS">CSS</option>
-                        <option value="JavaScript">JavaScript</option>
-                        <option value="TypeScript">TypeScript</option>
-                        <option value="PHP">PHP</option>
-                        <option value="Laravel">Laravel</option>
-                        <option value="SQL">SQL</option>
-                        <option value="Python">Python</option>
-                        <option value="Dart">Dart</option>
-                        <option value="Go">Go</option>
+                        @foreach($this->categories as $category)
+                            <option value="{{ $category->name }}">{{ $category->name }}</option>
+                        @endforeach
                     </select>
                 </div>
 

@@ -5,14 +5,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <!-- Brand / Logo with Mentor Badge -->
         <div class="flex items-center gap-3">
-            <a href="/mentor/dashboard" wire:navigate class="flex items-center gap-2.5 group">
-                <div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center shadow-sm group-hover:bg-primary-active transition-colors">
-                    <span class="material-symbols-outlined text-lg">terminal</span>
-                </div>
-                <span class="text-xl font-bold text-primary tracking-tight">
-                    Copas<span class="text-on-background">Aja</span>
-                </span>
-                <span class="ml-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+            <a href="/mentor/dashboard" wire:navigate class="flex items-center gap-2.5 group py-0.5">
+                <img src="{{ asset('images/favicon.png') }}" alt="CopasAja Logo" class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105" />
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
                     Mentor
                 </span>
             </a>

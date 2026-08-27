@@ -29,13 +29,8 @@ new class extends Component
         
         <!-- Header -->
         <div class="text-center">
-            <a href="/" class="inline-flex items-center gap-2 mb-4 group">
-                <div class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center shadow-sm group-hover:bg-primary-active transition-colors">
-                    <span class="material-symbols-outlined text-2xl">code_blocks</span>
-                </div>
-                <span class="text-2xl font-bold text-primary tracking-tight">
-                    Copas<span class="text-on-background">Aja</span>
-                </span>
+            <a href="/" class="inline-flex items-center justify-center mb-4 group">
+                <img src="{{ asset('images/favicon.png') }}" alt="CopasAja Logo" class="h-20 sm:h-24 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-sm" />
             </a>
             <h1 class="text-2xl font-bold tracking-tight text-on-background">
                 Login Mentor
