@@ -111,7 +111,7 @@ new class extends Component
                     <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Language:</span>
                     <select 
                         wire:model.live="language"
-                        class="bg-canvas border border-outline-variant rounded-lg px-3 py-1.5 text-xs sm:text-sm text-on-background focus:outline-none focus:border-primary cursor-pointer shadow-sm"
+                        class="bg-canvas border border-outline-variant rounded-lg pl-3 pr-8 py-1.5 text-xs sm:text-sm text-on-background focus:outline-none focus:border-primary cursor-pointer shadow-sm"
                     >
                         <option value="all">Semua Bahasa</option>
                         @foreach($this->categories as $category)
@@ -125,7 +125,7 @@ new class extends Component
                     <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Difficulty:</span>
                     <select 
                         wire:model.live="difficulty"
-                        class="bg-canvas border border-outline-variant rounded-lg px-3 py-1.5 text-xs sm:text-sm text-on-background focus:outline-none focus:border-primary cursor-pointer shadow-sm"
+                        class="bg-canvas border border-outline-variant rounded-lg pl-3 pr-8 py-1.5 text-xs sm:text-sm text-on-background focus:outline-none focus:border-primary cursor-pointer shadow-sm"
                     >
                         <option value="all">Semua Level</option>
                         <option value="Beginner">Beginner</option>
@@ -140,7 +140,7 @@ new class extends Component
                 <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Sort By:</span>
                 <select 
                     wire:model.live="sortBy"
-                    class="bg-canvas border border-outline-variant rounded-lg px-3 py-1.5 text-xs sm:text-sm text-on-background focus:outline-none focus:border-primary cursor-pointer shadow-sm"
+                    class="bg-canvas border border-outline-variant rounded-lg pl-3 pr-8 py-1.5 text-xs sm:text-sm text-on-background focus:outline-none focus:border-primary cursor-pointer shadow-sm"
                 >
                     <option value="latest">Terbaru</option>
                     <option value="most_copied">Paling Sering Disalin 🔥</option>

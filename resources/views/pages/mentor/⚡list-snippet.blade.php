@@ -123,7 +123,7 @@ new #[Layout('components.layouts.mentor')] class extends Component
             <!-- Language Filter -->
             <select 
                 wire:model.live="filterLanguage"
-                class="px-3 py-2 text-xs font-medium bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-primary cursor-pointer"
+                class="pl-3 pr-8 py-2 text-xs font-medium bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-primary cursor-pointer"
             >
                 <option value="all">Semua Bahasa</option>
                 <option value="HTML">HTML</option>
@@ -140,7 +140,7 @@ new #[Layout('components.layouts.mentor')] class extends Component
             <!-- Sort By -->
             <select 
                 wire:model.live="sortBy"
-                class="px-3 py-2 text-xs font-medium bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-primary cursor-pointer"
+                class="pl-3 pr-8 py-2 text-xs font-medium bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-primary cursor-pointer"
             >
                 <option value="latest">Terbaru</option>
                 <option value="most_copied">Paling Sering Disalin 🔥</option>

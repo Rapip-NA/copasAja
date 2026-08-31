@@ -1,5 +1,5 @@
 <header 
-    x-data="{ mobileMenuOpen: false }"
+    x-data="{ mobileMenuOpen: false, showLogoutModal: false }"
     class="bg-canvas/95 backdrop-blur border-b border-hairline sticky top-0 z-50 transition-colors"
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -64,17 +64,15 @@
                 <span>Lihat Web</span>
             </a>
 
-            <form method="POST" action="/logout-mentor" class="inline">
-                @csrf
-                <button 
-                    type="submit" 
-                    class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-medium text-ink-muted hover:text-red-600 hover:border-red-200 hover:bg-red-50 flex items-center gap-1 transition-colors cursor-pointer"
-                    title="Keluar dari sesi mentor"
-                >
-                    <span class="material-symbols-outlined text-base">logout</span>
-                    <span class="hidden sm:inline">Keluar</span>
-                </button>
-            </form>
+            <button 
+                @click="showLogoutModal = true"
+                type="button" 
+                class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-medium text-ink-muted hover:text-red-600 hover:border-red-200 hover:bg-red-50 flex items-center gap-1 transition-colors cursor-pointer"
+                title="Keluar dari sesi mentor"
+            >
+                <span class="material-symbols-outlined text-base">logout</span>
+                <span class="hidden sm:inline">Keluar</span>
+            </button>
 
             <!-- Mobile Menu Button -->
             <button 
@@ -147,6 +145,88 @@
                 <span class="material-symbols-outlined text-sm">open_in_new</span>
                 <span>Lihat Web Publik</span>
             </a>
+
+            <button 
+                @click="mobileMenuOpen = false; showLogoutModal = true" 
+                type="button"
+                class="text-xs text-red-600 hover:text-red-700 font-medium flex items-center gap-1 cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm">logout</span>
+                <span>Keluar</span>
+            </button>
         </div>
     </div>
+
+    <!-- Modal Konfirmasi Logout -->
+    <template x-teleport="body">
+        <div 
+            x-show="showLogoutModal" 
+            x-cloak
+            @keydown.escape.window="showLogoutModal = false"
+            class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+        >
+            <!-- Backdrop -->
+            <div 
+                x-show="showLogoutModal"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0"
+                @click="showLogoutModal = false"
+                class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            ></div>
+
+            <!-- Modal Panel -->
+            <div 
+                x-show="showLogoutModal"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                @click.stop
+                class="relative bg-canvas border border-hairline rounded-2xl p-6 max-w-sm w-full shadow-2xl z-10 text-center"
+            >
+                <!-- Warning / Logout Icon -->
+                <div class="mx-auto w-12 h-12 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center mb-4 border border-red-500/20">
+                    <span class="material-symbols-outlined text-2xl">logout</span>
+                </div>
+
+                <!-- Modal Title & Content -->
+                <h3 class="text-base sm:text-lg font-bold text-on-surface mb-2">
+                    Konfirmasi Keluar
+                </h3>
+                <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-6">
+                    Apakah Anda yakin ingin keluar dari sesi mentor? Anda perlu memasukkan password kembali untuk mengakses panel mentor.
+                </p>
+
+                <!-- Actions -->
+                <div class="flex items-center justify-center gap-3">
+                    <button 
+                        @click="showLogoutModal = false" 
+                        type="button" 
+                        class="flex-1 px-4 py-2.5 rounded-lg border border-hairline text-xs sm:text-sm font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer"
+                    >
+                        Batal
+                    </button>
+
+                    <form method="POST" action="/logout-mentor" class="flex-1 m-0">
+                        @csrf
+                        <button 
+                            type="submit" 
+                            class="w-full px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                            <span class="material-symbols-outlined text-base">logout</span>
+                            <span>Ya, Keluar</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </template>
 </header>

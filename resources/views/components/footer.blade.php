@@ -9,10 +9,10 @@
         </div>
 
         <div class="flex flex-wrap justify-center items-center gap-4 text-xs">
-            <a class="hover:text-primary hover:underline transition-colors" href="#">Documentation</a>
+            <!-- <a class="hover:text-primary hover:underline transition-colors" href="#">Documentation</a>
             <a class="hover:text-primary hover:underline transition-colors" href="#">Support</a>
             <a class="hover:text-primary hover:underline transition-colors" href="#">Privacy Policy</a>
-            <a class="hover:text-primary hover:underline transition-colors" href="#">Terms of Service</a>
+            <a class="hover:text-primary hover:underline transition-colors" href="#">Terms of Service</a> -->
         </div>
     </div>
 </footer>
